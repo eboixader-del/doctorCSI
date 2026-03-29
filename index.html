@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aventura Mèdica - Exploradors del Cos Humà</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Fons Animats -->
+    <div class="background-grid"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <!-- Interface Principal -->
+    <div id="app" class="glass-panel main-container">
+        
+        <!-- Header / Progress -->
+        <header class="app-header">
+            <div class="branding">
+                <i data-lucide="activity" class="text-neon"></i>
+                <h1><span class="text-gradient">Aventura</span> Mèdica</h1>
+            </div>
+            
+            <div class="user-stats">
+                <div class="stat-badge">
+                    <i data-lucide="award" class="icon-small"></i>
+                    <span id="global-score">0 Punts</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Content Area -->
+        <main id="game-view" class="view-content fade-in">
+            <!-- Inici: Pantalla Títol -->
+            <div id="screen-welcome" class="screen active">
+                <div class="hero-section">
+                    <h2 class="hero-title">Estàs preparat, <br/>Doctor/a?</h2>
+                    <p class="hero-subtitle">Repassa l'Anatomia de 3r d'ESO amb aquest simulador avançat.</p>
+                    <div style="margin-bottom: 2rem;">
+                        <input type="text" id="doctor-alias" class="alias-input" placeholder="Introdueix el teu àlies..." autocomplete="off" />
+                    </div>
+                    <button class="btn-primary glow-button" onclick="startGame()">
+                        <i data-lucide="rocket"></i> Iniciar Simulació
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menú Sistemes -->
+            <div id="screen-systems" class="screen hidden">
+                <div class="section-title">
+                    <h2>Selecciona l'Aparell a Estudiar</h2>
+                    <p>Completa totes les proves per obtenir l'especialitat.</p>
+                    <button class="btn-secondary" style="margin-top: 1rem; color: var(--neon-blue); border-color: var(--neon-blue);" onclick="downloadPDF()">
+                        <i data-lucide="download"></i> Descarregar Expedient (PDF)
+                    </button>
+                </div>
+                <!-- Grid es genera dinàmicament des de app.js -->
+                <div id="systems-grid" class="systems-grid"></div>
+            </div>
+
+            <!-- Pantalla Joc (Minijoc Generat Dinàmicament) -->
+            <div id="screen-minigame" class="screen hidden">
+                <div class="minigame-header">
+                    <button class="btn-secondary" onclick="goBackToSystems()">
+                        <i data-lucide="arrow-left"></i> Tornar
+                    </button>
+                    <h2 id="minigame-title">Nom Minijoc</h2>
+                    <div class="progress-bar-container">
+                        <div id="minigame-progress" class="progress-fill"></div>
+                    </div>
+                </div>
+                
+                <div id="minigame-content" class="minigame-content">
+                    <!-- Contingut del joc (Òrgans, Casos Clínics) s'injecta aquí -->
+                </div>
+            </div>
+
+            <!-- Pantalla Informe Final -->
+            <div id="screen-report" class="screen hidden">
+                <div class="report-card">
+                    <h2>Informe Mèdic Completat</h2>
+                    <div id="report-details"></div>
+                    <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap;">
+                        <button class="btn-primary glow-button" onclick="downloadPDF()">
+                            <i data-lucide="download"></i> Guardar PDF
+                        </button>
+                        <button class="btn-secondary" onclick="resetGame()">Tornar a començar</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data1.js"></script>
+    <script src="data2.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
